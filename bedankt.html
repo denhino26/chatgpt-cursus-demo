@@ -272,59 +272,13 @@
       downloadKnop.href = 'cursus-basis.pdf';
     }
 
-    // Automatische download na 1 seconde (geeft pagina tijd om te laden)
-    setTimeout(function() {
-      const link = document.createElement('a');
-      link.href = downloadKnop.href;
-      link.download = downloadKnop.href.split('/').pop();
-      document.body.appendChild(link);
-      link.click();
-      document.body.removeChild(link);
-    }, 1000);
-
-    // ─────────────────────────────────────────────────────────────────────────
-    // E-MAILNOTIFICATIE VIA EMAILJS
-    // Stap 1: Maak gratis een account aan op https://www.emailjs.com
-    // Stap 2: Voeg een e-mailservice toe (bijv. Gmail) → noteer de Service ID
-    // Stap 3: Maak een template aan (zie instructie hieronder) → noteer de Template ID
-    // Stap 4: Ga naar Account → API Keys → kopieer uw Public Key
-    // Stap 5: Vul de drie placeholders hieronder in (EMAILJS_PUBLIC_KEY, EMAILJS_SERVICE_ID, EMAILJS_TEMPLATE_ID)
-    //
-    // Template-voorbeeld (plak dit in uw EmailJS-template):
-    //   Onderwerp:  Nieuwe aankoop: {{pakket_naam}} door {{klant_naam}}
-    //   Berichttekst:
-    //     Hallo,
-    //     Er is zojuist een (demo-)aankoop gedaan op uw website.
-    //
-    //     Naam:      {{klant_naam}}
-    //     E-mail:    {{klant_email}}
-    //     Pakket:    {{pakket_naam}}
-    //     Bedrag:    {{prijs}}
-    //     Datum:     {{datum}}
-    //
-    //     De cursus-PDF kunt u hier downloaden (of doorsturen):
-    //     {{pdf_link}}
-    //
-    //     Met vriendelijke groet,
-    //     Uw website
-    // ─────────────────────────────────────────────────────────────────────────
-
-    (function stuurNotificatieMail() {
-      // ← VUL HIER UW GEGEVENS IN ↓
-      var EMAILJS_PUBLIC_KEY   = 'uklsxW3SKa1hqUIYc';
-      var EMAILJS_SERVICE_ID   = 'service_amf1qip';
-      var EMAILJS_TEMPLATE_ID  = 'mej4guk';
-      var ONTVANGER_EMAIL      = 'dennisvanrooij@live.nl';
-
-      // Sla over als de placeholders nog niet zijn ingevuld
-      if (
-        EMAILJS_PUBLIC_KEY  === 'UW_PUBLIC_KEY' ||
-        EMAILJS_SERVICE_ID  === 'UW_SERVICE_ID' ||
-        EMAILJS_TEMPLATE_ID === 'UW_TEMPLATE_ID'
-      ) {
-        console.info('EmailJS: vul de placeholders in bedankt.html in om e-mailnotificaties te activeren.');
-        return;
-      }
+    // E-mails versturen via EmailJS
+    (function stuurMails() {
+      var EMAILJS_PUBLIC_KEY      = 'uklsxW3SKa1hqUIYc';
+      var EMAILJS_SERVICE_ID      = 'service_amf1qip';
+      var TEMPLATE_EIGENAAR       = 'mej4guk';       // notificatie naar u
+      var TEMPLATE_KLANT          = 'KLANT_TEMPLATE'; // bevestiging naar klant — zie EmailJS
+      var ONTVANGER_EMAIL         = 'dennisvanrooij@live.nl';
 
       emailjs.init({ publicKey: EMAILJS_PUBLIC_KEY });
 
@@ -339,19 +293,26 @@
         hour: '2-digit', minute: '2-digit'
       });
 
-      emailjs.send(EMAILJS_SERVICE_ID, EMAILJS_TEMPLATE_ID, {
-        to_email:    ONTVANGER_EMAIL,
+      var gegevens = {
         klant_naam:  naam,
         klant_email: email,
         pakket_naam: pakketNaam,
         prijs:       prijs,
         pdf_link:    pdfLink,
         datum:       datum
-      }).then(function() {
-        console.info('EmailJS: notificatiemail verzonden.');
-      }, function(err) {
-        console.warn('EmailJS: mail kon niet worden verzonden.', JSON.stringify(err));
-      });
+      };
+
+      // 1. Notificatiemail naar eigenaar
+      emailjs.send(EMAILJS_SERVICE_ID, TEMPLATE_EIGENAAR, Object.assign({ to_email: ONTVANGER_EMAIL }, gegevens))
+        .then(function() { console.info('EmailJS: eigenaar-mail verzonden.'); },
+              function(err) { console.warn('EmailJS: eigenaar-mail mislukt.', JSON.stringify(err)); });
+
+      // 2. Bevestigingsmail naar klant (zodra u TEMPLATE_KLANT hebt aangemaakt)
+      if (TEMPLATE_KLANT !== 'KLANT_TEMPLATE') {
+        emailjs.send(EMAILJS_SERVICE_ID, TEMPLATE_KLANT, Object.assign({ to_email: email }, gegevens))
+          .then(function() { console.info('EmailJS: klant-mail verzonden.'); },
+                function(err) { console.warn('EmailJS: klant-mail mislukt.', JSON.stringify(err)); });
+      }
     })();
   </script>
 
