@@ -8,6 +8,8 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="style.css" />
+  <!-- EmailJS: stuurt automatisch een e-mail naar u als eigenaar bij elke (demo-)aankoop -->
+  <script type="text/javascript" src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
   <style>
     .bedankt-wrap {
       min-height: 100vh;
@@ -279,6 +281,78 @@
       link.click();
       document.body.removeChild(link);
     }, 1000);
+
+    // ─────────────────────────────────────────────────────────────────────────
+    // E-MAILNOTIFICATIE VIA EMAILJS
+    // Stap 1: Maak gratis een account aan op https://www.emailjs.com
+    // Stap 2: Voeg een e-mailservice toe (bijv. Gmail) → noteer de Service ID
+    // Stap 3: Maak een template aan (zie instructie hieronder) → noteer de Template ID
+    // Stap 4: Ga naar Account → API Keys → kopieer uw Public Key
+    // Stap 5: Vul de drie placeholders hieronder in (EMAILJS_PUBLIC_KEY, EMAILJS_SERVICE_ID, EMAILJS_TEMPLATE_ID)
+    //
+    // Template-voorbeeld (plak dit in uw EmailJS-template):
+    //   Onderwerp:  Nieuwe aankoop: {{pakket_naam}} door {{klant_naam}}
+    //   Berichttekst:
+    //     Hallo,
+    //     Er is zojuist een (demo-)aankoop gedaan op uw website.
+    //
+    //     Naam:      {{klant_naam}}
+    //     E-mail:    {{klant_email}}
+    //     Pakket:    {{pakket_naam}}
+    //     Bedrag:    {{prijs}}
+    //     Datum:     {{datum}}
+    //
+    //     De cursus-PDF kunt u hier downloaden (of doorsturen):
+    //     {{pdf_link}}
+    //
+    //     Met vriendelijke groet,
+    //     Uw website
+    // ─────────────────────────────────────────────────────────────────────────
+
+    (function stuurNotificatieMail() {
+      // ← VUL HIER UW GEGEVENS IN ↓
+      var EMAILJS_PUBLIC_KEY   = 'UW_PUBLIC_KEY';    // bijv. 'aBcDeFgHiJkLmNoPq'
+      var EMAILJS_SERVICE_ID   = 'UW_SERVICE_ID';    // bijv. 'service_xxxxxxx'
+      var EMAILJS_TEMPLATE_ID  = 'UW_TEMPLATE_ID';   // bijv. 'template_xxxxxxx'
+      var ONTVANGER_EMAIL      = 'UW_EMAIL@VOORBEELD.NL'; // uw eigen e-mailadres
+
+      // Sla over als de placeholders nog niet zijn ingevuld
+      if (
+        EMAILJS_PUBLIC_KEY  === 'UW_PUBLIC_KEY' ||
+        EMAILJS_SERVICE_ID  === 'UW_SERVICE_ID' ||
+        EMAILJS_TEMPLATE_ID === 'UW_TEMPLATE_ID'
+      ) {
+        console.info('EmailJS: vul de placeholders in bedankt.html in om e-mailnotificaties te activeren.');
+        return;
+      }
+
+      emailjs.init({ publicKey: EMAILJS_PUBLIC_KEY });
+
+      var pakketNaam = pakket === 'extra' ? 'Cursus EXTRA' : 'Cursus BASIS';
+      var prijs      = pakket === 'extra' ? '€ 20,00' : '€ 10,00';
+      var pdfLink    = pakket === 'extra'
+        ? 'https://denhino26.github.io/chatgpt-cursus-demo/cursus-extra.pdf'
+        : 'https://denhino26.github.io/chatgpt-cursus-demo/cursus-basis.pdf';
+
+      var datum = new Date().toLocaleDateString('nl-NL', {
+        weekday: 'long', year: 'numeric', month: 'long', day: 'numeric',
+        hour: '2-digit', minute: '2-digit'
+      });
+
+      emailjs.send(EMAILJS_SERVICE_ID, EMAILJS_TEMPLATE_ID, {
+        to_email:    ONTVANGER_EMAIL,
+        klant_naam:  naam,
+        klant_email: email,
+        pakket_naam: pakketNaam,
+        prijs:       prijs,
+        pdf_link:    pdfLink,
+        datum:       datum
+      }).then(function() {
+        console.info('EmailJS: notificatiemail verzonden.');
+      }, function(err) {
+        console.warn('EmailJS: mail kon niet worden verzonden.', JSON.stringify(err));
+      });
+    })();
   </script>
 
 </body>
