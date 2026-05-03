@@ -1,0 +1,391 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Inschrijven | Eenvoudig ChatGPT gebruiken</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+  <style>
+    /* Pagina-specifieke stijlen */
+    .checkout-wrap {
+      min-height: 100vh;
+      background: #F2F0EC;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 3rem 1rem;
+    }
+
+    .checkout-header {
+      text-align: center;
+      margin-bottom: 2rem;
+    }
+
+    .checkout-header__back {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      font-size: 0.9rem;
+      color: #6B6B6B;
+      margin-bottom: 1.5rem;
+      text-decoration: none;
+      transition: color 0.15s;
+    }
+
+    .checkout-header__back:hover { color: #3B7DD8; }
+
+    .checkout-header__title {
+      font-size: clamp(1.5rem, 4vw, 2rem);
+      font-weight: 700;
+      color: #2C2C2C;
+      margin-bottom: 0.4rem;
+    }
+
+    .checkout-header__sub {
+      color: #6B6B6B;
+      font-size: 1rem;
+    }
+
+    .checkout-card {
+      background: #fff;
+      border-radius: 20px;
+      box-shadow: 0 4px 30px rgba(0,0,0,0.08);
+      width: min(500px, 100%);
+      overflow: hidden;
+    }
+
+    /* Samenvatting bovenaan de kaart */
+    .checkout-summary {
+      background: #EEF4FD;
+      padding: 1.5rem 2rem;
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 1.5rem;
+      flex-wrap: wrap;
+      border-bottom: 1px solid #D6E4F7;
+    }
+
+    .checkout-summary__left { flex: 1; min-width: 0; }
+    .checkout-summary__right { text-align: right; flex-shrink: 0; }
+
+    .checkout-summary__label {
+      font-size: 0.8rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: #3B7DD8;
+      margin-bottom: 0.4rem;
+    }
+
+    .checkout-summary__name {
+      font-size: 1rem;
+      font-weight: 700;
+      color: #2C2C2C;
+      margin-bottom: 0.75rem;
+    }
+
+    .checkout-summary__list {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 0.35rem;
+      font-size: 0.9rem;
+      color: #444;
+    }
+
+    .checkout-summary__price {
+      font-size: 2.2rem;
+      font-weight: 700;
+      color: #2C2C2C;
+      line-height: 1;
+    }
+
+    .checkout-summary__note {
+      font-size: 0.8rem;
+      color: #6B6B6B;
+      margin-top: 0.2rem;
+    }
+
+    /* Formulier */
+    .checkout-form {
+      padding: 2rem;
+      display: flex;
+      flex-direction: column;
+      gap: 1.25rem;
+    }
+
+    .form-group {
+      display: flex;
+      flex-direction: column;
+      gap: 0.4rem;
+    }
+
+    .form-group label {
+      font-size: 1rem;
+      font-weight: 600;
+      color: #2C2C2C;
+    }
+
+    .form-group input {
+      width: 100%;
+      padding: 0.85em 1em;
+      font-family: 'Inter', sans-serif;
+      font-size: 1.05rem;
+      border: 2px solid #E0DDD8;
+      border-radius: 10px;
+      background: #FAF9F7;
+      color: #2C2C2C;
+      transition: border-color 0.2s, box-shadow 0.2s;
+      outline: none;
+    }
+
+    .form-group input:focus {
+      border-color: #3B7DD8;
+      box-shadow: 0 0 0 3px rgba(59,125,216,0.15);
+      background: #fff;
+    }
+
+    .form-group input.input--error {
+      border-color: #E53935;
+      background: #FFF8F8;
+    }
+
+    .form-group .error-msg {
+      font-size: 0.88rem;
+      color: #E53935;
+      display: none;
+    }
+
+    .form-group .error-msg.visible {
+      display: block;
+    }
+
+    .form-divider {
+      border: none;
+      border-top: 1px solid #E0DDD8;
+      margin: 0.25rem 0;
+    }
+
+    .checkout-submit {
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
+      margin-top: 0.5rem;
+    }
+
+    .checkout-submit .btn {
+      font-size: 1.1rem;
+      padding: 1em 1.5em;
+    }
+
+    .checkout-trust {
+      text-align: center;
+      font-size: 0.88rem;
+      color: #6B6B6B;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.4rem;
+    }
+
+    .checkout-footer {
+      margin-top: 1.5rem;
+      text-align: center;
+      font-size: 0.85rem;
+      color: #6B6B6B;
+    }
+
+    .checkout-footer a { color: #3B7DD8; text-decoration: underline; }
+  </style>
+</head>
+<body>
+
+  <div class="checkout-wrap">
+
+    <!-- Terug-link -->
+    <div class="checkout-header">
+      <a href="index.html" class="checkout-header__back">← Terug naar de cursuspagina</a>
+      <h1 class="checkout-header__title">Bijna klaar!</h1>
+      <p class="checkout-header__sub">Vul uw naam en e-mailadres in. Dan kunt u direct betalen.</p>
+    </div>
+
+    <div class="checkout-card">
+
+      <!-- Orderoverzicht -->
+      <div class="checkout-summary">
+        <div class="checkout-summary__left">
+          <p class="checkout-summary__label">Uw bestelling</p>
+          <p class="checkout-summary__name" id="pakket-naam">Cursus BASIS, Eenvoudig ChatGPT gebruiken</p>
+          <ul class="checkout-summary__list" id="pakket-lijst">
+            <li>✓ Wat is ChatGPT en hoe werkt het?</li>
+            <li>✓ Foto's beschrijven en bewerken</li>
+            <li>✓ Brieven en e-mails schrijven</li>
+            <li>✓ Spelfouten controleren</li>
+            <li>✓ 20+ kant-en-klare vragen (prompts)</li>
+            <li>✓ Altijd toegang. U betaalt maar één keer</li>
+          </ul>
+        </div>
+        <div class="checkout-summary__right">
+          <p class="checkout-summary__price" id="pakket-prijs">€10</p>
+          <p class="checkout-summary__note">Eénmalig</p>
+        </div>
+      </div>
+
+      <!-- Formulier -->
+      <form class="checkout-form" id="checkout-form" novalidate>
+
+        <div class="form-group">
+          <label for="naam">Uw naam</label>
+          <input
+            type="text"
+            id="naam"
+            name="naam"
+            placeholder="Bijvoorbeeld: Jan de Vries"
+            autocomplete="name"
+            inputmode="text"
+          />
+          <span class="error-msg" id="naam-error">Vul uw naam in.</span>
+        </div>
+
+        <hr class="form-divider" />
+
+        <div class="form-group">
+          <label for="email">Uw e-mailadres</label>
+          <input
+            type="email"
+            id="email"
+            name="email"
+            placeholder="Bijvoorbeeld: jan@gmail.com"
+            autocomplete="email"
+            inputmode="email"
+          />
+          <span class="error-msg" id="email-error">Vul een geldig e-mailadres in.</span>
+        </div>
+
+        <div class="form-group">
+          <label for="email-bevestig">E-mailadres nogmaals</label>
+          <input
+            type="email"
+            id="email-bevestig"
+            name="email-bevestig"
+            placeholder="Herhaal uw e-mailadres"
+            autocomplete="off"
+            inputmode="email"
+          />
+          <span class="error-msg" id="email-bevestig-error">De e-mailadressen komen niet overeen.</span>
+        </div>
+
+        <div class="checkout-submit">
+          <button type="submit" class="btn btn--primary btn--full btn--large">
+            Ga naar betalen &nbsp;→
+          </button>
+          <p class="checkout-trust">
+            🔒 Veilige betaling &nbsp;·&nbsp; Geen abonnement
+          </p>
+          <p style="font-size: 0.82rem; color: #6B6B6B; text-align: center; line-height: 1.6;">
+            Door op "Ga naar betalen" te klikken gaat u akkoord met onze
+            <a href="voorwaarden.html" style="color: #3B7DD8;">algemene voorwaarden</a>
+            en
+            <a href="privacy.html" style="color: #3B7DD8;">privacyverklaring</a>.
+          </p>
+        </div>
+
+      </form>
+    </div>
+
+    <p class="checkout-footer">
+      Vragen? Stuur een e-mail naar <a href="mailto:info@eenvoudigchatgpt.nl">info@eenvoudigchatgpt.nl</a>
+    </p>
+
+  </div>
+
+  <script>
+    // Toon het juiste pakket op basis van ?pakket= in de URL
+    const urlParams = new URLSearchParams(window.location.search);
+    const pakket = urlParams.get('pakket') === 'extra' ? 'extra' : 'basis';
+
+    if (pakket === 'extra') {
+      document.getElementById('pakket-naam').textContent = 'Cursus EXTRA, Eenvoudig ChatGPT gebruiken';
+      document.getElementById('pakket-prijs').textContent = '€20';
+      document.getElementById('pakket-lijst').innerHTML = `
+        <li>✓ Alles uit BASIS</li>
+        <li>✓ Stap voor stap betere vragen stellen</li>
+        <li>✓ Antwoorden verbeteren en aanpassen</li>
+        <li>✓ Meer dagelijkse voorbeelden</li>
+        <li>✓ 50+ extra vragen (prompts)</li>
+        <li>✓ Downloadbare vragenlijst om te printen</li>
+        <li>✓ Altijd toegang. U betaalt maar één keer</li>
+      `;
+    }
+
+    const form = document.getElementById('checkout-form');
+
+    function toonFout(inputId, errorId, zichtbaar) {
+      const input = document.getElementById(inputId);
+      const fout  = document.getElementById(errorId);
+      input.classList.toggle('input--error', zichtbaar);
+      fout.classList.toggle('visible', zichtbaar);
+    }
+
+    form.addEventListener('submit', function (e) {
+      e.preventDefault();
+
+      const naam          = document.getElementById('naam').value.trim();
+      const email         = document.getElementById('email').value.trim();
+      const emailBevestig = document.getElementById('email-bevestig').value.trim();
+
+      let geldig = true;
+
+      // Naam controleren
+      if (!naam) {
+        toonFout('naam', 'naam-error', true);
+        geldig = false;
+      } else {
+        toonFout('naam', 'naam-error', false);
+      }
+
+      // E-mail controleren (simpele check)
+      const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+      if (!emailRegex.test(email)) {
+        toonFout('email', 'email-error', true);
+        geldig = false;
+      } else {
+        toonFout('email', 'email-error', false);
+      }
+
+      // Bevestiging controleren
+      if (email !== emailBevestig || !emailBevestig) {
+        toonFout('email-bevestig', 'email-bevestig-error', true);
+        geldig = false;
+      } else {
+        toonFout('email-bevestig', 'email-bevestig-error', false);
+      }
+
+      if (geldig) {
+        // DEMO: stuur direct door naar de bedankt-pagina met de cursus
+        // (In de echte versie gaat de gebruiker hier eerst langs een betaalprovider
+        // zoals Mollie of Stripe, en komt na succesvolle betaling op deze pagina terecht.)
+        const doorParams = new URLSearchParams({ naam, email, pakket });
+        window.location.href = 'bedankt.html?' + doorParams.toString();
+      }
+    });
+
+    // Verberg foutmelding zodra gebruiker begint te typen
+    ['naam', 'email', 'email-bevestig'].forEach(function(id) {
+      document.getElementById(id).addEventListener('input', function() {
+        this.classList.remove('input--error');
+        const errorEl = document.getElementById(id + '-error');
+        if (errorEl) errorEl.classList.remove('visible');
+      });
+    });
+  </script>
+
+</body>
+</html>

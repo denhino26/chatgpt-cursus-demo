@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Bedankt voor uw aankoop! | Eenvoudig ChatGPT gebruiken</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+  <style>
+    .bedankt-wrap {
+      min-height: 100vh;
+      background: linear-gradient(160deg, #EEF4FD 0%, #FAF9F7 60%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 3rem 1.5rem;
+    }
+
+    .bedankt-card {
+      background: #fff;
+      border-radius: 24px;
+      box-shadow: 0 8px 40px rgba(0,0,0,0.08);
+      width: min(620px, 100%);
+      padding: 3rem 2.5rem;
+      text-align: center;
+    }
+
+    .bedankt-checkmark {
+      width: 90px;
+      height: 90px;
+      border-radius: 50%;
+      background: #4CAF50;
+      color: white;
+      font-size: 50px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto 1.5rem;
+      box-shadow: 0 6px 20px rgba(76,175,80,0.30);
+      animation: zoomIn 0.5s ease;
+    }
+
+    @keyframes zoomIn {
+      from { transform: scale(0); }
+      to   { transform: scale(1); }
+    }
+
+    .bedankt-title {
+      font-size: clamp(1.7rem, 4vw, 2.3rem);
+      font-weight: 700;
+      color: #2C2C2C;
+      margin-bottom: 0.5rem;
+    }
+
+    .bedankt-subtitle {
+      font-size: 1.1rem;
+      color: #6B6B6B;
+      margin-bottom: 2rem;
+      max-width: 100%;
+    }
+
+    .bedankt-summary {
+      background: #FAF9F7;
+      border-radius: 12px;
+      padding: 1.25rem 1.5rem;
+      margin-bottom: 2rem;
+      text-align: left;
+    }
+
+    .bedankt-summary__label {
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: #3B7DD8;
+      margin-bottom: 0.4rem;
+    }
+
+    .bedankt-summary__name {
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: #2C2C2C;
+      margin-bottom: 0.4rem;
+    }
+
+    .bedankt-summary__row {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.95rem;
+      color: #555;
+      padding: 0.35rem 0;
+    }
+
+    .bedankt-summary__row.totaal {
+      border-top: 1px solid #E0DDD8;
+      margin-top: 0.5rem;
+      padding-top: 0.75rem;
+      font-weight: 700;
+      color: #2C2C2C;
+    }
+
+    .download-blok {
+      background: #EEF4FD;
+      border: 2px dashed #3B7DD8;
+      border-radius: 14px;
+      padding: 1.5rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .download-blok h2 {
+      font-size: 1.15rem;
+      color: #2C2C2C;
+      margin-bottom: 0.4rem;
+    }
+
+    .download-blok p {
+      font-size: 0.95rem;
+      color: #555;
+      margin-bottom: 1rem;
+      max-width: 100%;
+    }
+
+    .btn-download {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.6rem;
+      background: #3B7DD8;
+      color: white;
+      padding: 1em 1.8em;
+      border-radius: 100px;
+      font-weight: 700;
+      font-size: 1.05rem;
+      text-decoration: none;
+      box-shadow: 0 4px 14px rgba(59,125,216,0.30);
+      transition: transform 0.15s, box-shadow 0.2s;
+    }
+
+    .btn-download:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 6px 22px rgba(59,125,216,0.40);
+    }
+
+    .next-steps {
+      text-align: left;
+      margin: 2rem 0 1rem;
+    }
+
+    .next-steps h3 {
+      font-size: 1rem;
+      margin-bottom: 0.6rem;
+      color: #2C2C2C;
+    }
+
+    .next-steps ol {
+      font-size: 0.95rem;
+      color: #555;
+      line-height: 1.8;
+      padding-left: 1.4rem;
+    }
+
+    .bedankt-footer {
+      margin-top: 2rem;
+      padding-top: 1.5rem;
+      border-top: 1px solid #E0DDD8;
+      font-size: 0.88rem;
+      color: #6B6B6B;
+    }
+
+    .bedankt-footer a { color: #3B7DD8; }
+
+    .demo-banner {
+      background: #FFF6E6;
+      border-left: 4px solid #F5A623;
+      padding: 0.8rem 1rem;
+      border-radius: 8px;
+      font-size: 0.85rem;
+      color: #8a6500;
+      margin-bottom: 2rem;
+      max-width: 100%;
+    }
+
+    .terug-link {
+      display: inline-block;
+      margin-top: 1rem;
+      color: #3B7DD8;
+      font-size: 0.9rem;
+      text-decoration: underline;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="bedankt-wrap">
+    <div class="bedankt-card">
+
+      <div class="demo-banner">
+        ⚠️ <strong>Dit is een demo.</strong> Er is geen echte betaling verricht. De cursus wordt wel gewoon gedownload zodat u kunt zien hoe het werkt.
+      </div>
+
+      <div class="bedankt-checkmark">✓</div>
+
+      <h1 class="bedankt-title">Bedankt, <span id="naam-display">cursist</span>!</h1>
+      <p class="bedankt-subtitle">Uw aankoop is gelukt. Een bevestigingsmail is onderweg naar <strong id="email-display">uw e-mailadres</strong>.</p>
+
+      <div class="bedankt-summary">
+        <p class="bedankt-summary__label">Uw bestelling</p>
+        <p class="bedankt-summary__name" id="pakket-naam">Cursus BASIS</p>
+        <div class="bedankt-summary__row">
+          <span>Eénmalige betaling</span>
+          <span id="pakket-prijs">€10</span>
+        </div>
+        <div class="bedankt-summary__row">
+          <span>Toegang</span>
+          <span>Voor altijd</span>
+        </div>
+        <div class="bedankt-summary__row totaal">
+          <span>Totaal betaald</span>
+          <span id="totaal-prijs">€10,00</span>
+        </div>
+      </div>
+
+      <div class="download-blok">
+        <h2>📥 Uw cursus is klaar!</h2>
+        <p>De cursus wordt automatisch gedownload. Lukt dat niet? Klik dan op de knop hieronder.</p>
+        <a id="download-knop" class="btn-download" href="cursus-basis.pdf" download>
+          ⬇️ Download de cursus (PDF)
+        </a>
+      </div>
+
+      <div class="next-steps">
+        <h3>Wat nu?</h3>
+        <ol>
+          <li>Open de PDF op uw computer, tablet of telefoon.</li>
+          <li>Begin met les 1 (of waar u nieuwsgierig naar bent).</li>
+          <li>Doe rustig 1 of 2 lessen per dag, dan blijft het hangen.</li>
+          <li>Houdt u de PDF goed bij? U mag hem onbeperkt opnieuw lezen.</li>
+        </ol>
+      </div>
+
+      <div class="bedankt-footer">
+        Vragen? Stuur een e-mail naar <a href="mailto:info@eenvoudigchatgpt.nl">info@eenvoudigchatgpt.nl</a><br>
+        <a href="index.html" class="terug-link">← Terug naar de cursuspagina</a>
+      </div>
+
+    </div>
+  </div>
+
+  <script>
+    // Lees gegevens uit URL
+    const params = new URLSearchParams(window.location.search);
+    const naam   = params.get('naam')  || 'cursist';
+    const email  = params.get('email') || 'uw e-mailadres';
+    const pakket = params.get('pakket') === 'extra' ? 'extra' : 'basis';
+
+    // Vul naam en e-mail in
+    document.getElementById('naam-display').textContent  = naam;
+    document.getElementById('email-display').textContent = email;
+
+    // Stel pakket-info in
+    const downloadKnop = document.getElementById('download-knop');
+    if (pakket === 'extra') {
+      document.getElementById('pakket-naam').textContent  = 'Cursus EXTRA (Basis + verdieping)';
+      document.getElementById('pakket-prijs').textContent = '€20';
+      document.getElementById('totaal-prijs').textContent = '€20,00';
+      downloadKnop.href = 'cursus-extra.pdf';
+    } else {
+      downloadKnop.href = 'cursus-basis.pdf';
+    }
+
+    // Automatische download na 1 seconde (geeft pagina tijd om te laden)
+    setTimeout(function() {
+      const link = document.createElement('a');
+      link.href = downloadKnop.href;
+      link.download = downloadKnop.href.split('/').pop();
+      document.body.appendChild(link);
+      link.click();
+      document.body.removeChild(link);
+    }, 1000);
+  </script>
+
+</body>
+</html>

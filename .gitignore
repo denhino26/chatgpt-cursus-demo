@@ -1,0 +1,11 @@
+.DS_Store
+Thumbs.db
+node_modules/
+*.log
+.vscode/
+.idea/
+package-lock.json
+
+# Originele PDFs met speciale tekens in de naam (we gebruiken cursus-basis.pdf en cursus-extra.pdf)
+Basiscursus voor ChatGPT.pdf
+Basiscursus voor ChatGPT — Extra.pdf
